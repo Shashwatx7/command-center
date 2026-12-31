@@ -138,6 +138,9 @@
     }
   }
   @media (max-width: 640px) {
+    .tt-grid {
+      grid-template-columns: 64px repeat(var(--n), minmax(124px, 1fr));
+    }
     .steps li {
       padding: 8px 6px;
       font-size: 13px;

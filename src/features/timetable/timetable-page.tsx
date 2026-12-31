@@ -1,20 +1,18 @@
 import { motion } from 'motion/react';
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { Fragment, useEffect, useRef, type CSSProperties } from 'react';
 import { PageHeader } from '@/components/shared/headings';
 import { StartPanel } from '@/components/shared/start-panel';
 import { Button } from '@/components/ui/button';
 import { subjectType } from '@/features/subjects/subject-type';
 import { useMinute } from '@/lib/clock';
-import { minuteOfDay, toClock, today, toMinutes, WEEK_ORDER, WEEKDAYS } from '@/lib/dates';
+import { minuteOfDay, today, toMinutes, WEEK_ORDER, WEEKDAYS } from '@/lib/dates';
 import { all, get } from '@/lib/items';
 import type { Course, Slot, WithId } from '@/lib/types';
 import { cn, joinCommas } from '@/lib/utils';
 import { useItems } from '@/store/planner';
 import { openEdit, openForm } from '@/store/ui';
-import { endOf, nextClass, placeSlots, weekdayOn } from './semester';
+import { groupSlots, nextClass, periodsFor, weekdayOn, type Period } from './semester';
 import { SemesterMap } from './semester-map';
-
-const HOUR_PX = 58;
 
 const slotTone = (c: Course | null, s: Slot) => {
   if (subjectType(c) === 'Lab only' || s.what === 'Lab') return 'lab';
@@ -52,7 +50,7 @@ export function TimetablePage() {
             {joinCommas(next.text.replace(/^Now, /, ''), next.slot.room)}
           </>
         ) : (
-          'Click any empty hour to put a class there.'
+          'Click any empty box to put a class there.'
         )}
       </p>
       <WeekGrid />
@@ -80,13 +78,13 @@ function WeekGrid() {
   const scroller = useRef<HTMLDivElement>(null);
   const slots = all(items, 'slot').filter((s) => get(items, 'course', s.course));
   const days = WEEK_ORDER.filter((d) => (d > 0 && d < 6) || slots.some((s) => Number(s.wd) === d));
-  // at least 8:00 to 18:00, and wider when a class falls outside
-  const first = Math.min(8, ...slots.map((s) => Math.floor(toMinutes(s.start) / 60)));
-  const last = Math.max(18, ...slots.map((s) => Math.ceil(endOf(s) / 60)));
-  const hours = Array.from({ length: last - first }, (_, i) => first + i);
+  const periods = periodsFor(slots);
   const activeDay = weekdayOn(items, today());
   const minute = minuteOfDay();
-  const offset = (m: number) => ((m - first * 60) / 60) * HOUR_PX;
+  // between two periods the line waits at the top of the next one
+  const nowRow = periods.findIndex((p) => toMinutes(p.end) > minute);
+  const now = periods[nowRow];
+  const hasStarted = minute > toMinutes(periods[0].start);
 
   // on a phone the week is wider than the screen, so start at today
   useEffect(() => {
@@ -97,69 +95,89 @@ function WeekGrid() {
 
   return (
     <div className="scroll" ref={scroller}>
-      <div
-        className="tt-grid"
-        style={{ '--n': days.length, '--h': `${HOUR_PX}px` } as CSSProperties}
-      >
-        <span />
+      <div className="tt-grid" style={{ '--n': days.length } as CSSProperties}>
+        <span className="tt-corner">Time</span>
         {days.map((d) => (
           <h3 key={d} className={d === activeDay ? 'on' : undefined}>
             {WEEKDAYS[d]}
           </h3>
         ))}
-        <div className="tt-hrs">
-          {hours.map((h) => (
-            <span key={h}>{toClock(h * 60)}</span>
-          ))}
-        </div>
-        {days.map((d) => (
-          <div className="tt-day" key={d}>
-            {hours.map((h) => (
-              <button
-                type="button"
-                key={h}
-                className="hr"
-                aria-label={`Add class, ${WEEKDAYS[d]} ${toClock(h * 60)}`}
-                onClick={() =>
-                  openForm('slot', {
-                    wd: String(d),
-                    start: toClock(h * 60),
-                    end: h === 23 ? '23:59' : toClock((h + 1) * 60),
-                  })
-                }
-              />
-            ))}
-            {placeSlots(slots.filter((s) => Number(s.wd) === d)).map((p) => (
-              <ClassBlock
-                key={p.slot.id}
-                slot={p.slot}
-                course={get(items, 'course', p.slot.course)!}
-                style={{
-                  top: offset(toMinutes(p.slot.start)) + 2,
-                  height: Math.max(
-                    28,
-                    ((endOf(p.slot) - toMinutes(p.slot.start)) / 60) * HOUR_PX - 4,
-                  ),
-                  left: `calc(${(100 * p.column) / p.columns}% + 3px)`,
-                  width: `calc(${100 / p.columns}% - 6px)`,
-                }}
-              />
-            ))}
-            {d === activeDay && minute > first * 60 && minute < last * 60 && (
-              <motion.i
-                className="nowline"
-                style={{ top: offset(minute), originX: 0 }}
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.7, delay: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
-              />
+        {periods.map((p, row) => (
+          <Fragment key={p.start}>
+            <span className="tt-time" style={{ gridRow: row + 2 }}>
+              <span>{p.start}</span>
+              <span>–{p.end}</span>
+            </span>
+            {p.isLunch ? (
+              <span className="tt-lunch" style={{ gridRow: row + 2 }}>
+                Lunch
+              </span>
+            ) : (
+              days.map((d, i) => (
+                <button
+                  type="button"
+                  key={d}
+                  className="hr"
+                  style={{ gridArea: `${row + 2} / ${i + 2}` }}
+                  aria-label={`Add class, ${WEEKDAYS[d]} ${p.start}`}
+                  onClick={() => openForm('slot', { wd: String(d), start: p.start, end: p.end })}
+                />
+              ))
             )}
-          </div>
+          </Fragment>
         ))}
+        {days.map((d, i) =>
+          groupSlots(
+            slots.filter((s) => Number(s.wd) === d),
+            periods,
+          ).map((g) => (
+            <div
+              key={g.slots[0].slot.id}
+              className={cn('tt-group', g.from === g.to && 'stack')}
+              style={
+                {
+                  gridArea: `${g.from + 2} / ${i + 2} / ${g.to + 3}`,
+                  '--c': g.columns,
+                } as CSSProperties
+              }
+            >
+              {g.slots.map((p) => (
+                <ClassBlock
+                  key={p.slot.id}
+                  slot={p.slot}
+                  course={get(items, 'course', p.slot.course)!}
+                  style={{
+                    gridArea: `${p.from - g.from + 1} / ${p.column + 1} / ${p.to - g.from + 2}`,
+                  }}
+                />
+              ))}
+            </div>
+          )),
+        )}
+        {activeDay !== null && days.includes(activeDay) && now && hasStarted && (
+          <div
+            className="tt-now"
+            style={{ gridArea: `${nowRow + 2} / ${days.indexOf(activeDay) + 2}` }}
+          >
+            <motion.i
+              className="nowline"
+              style={{ top: `${progress(now, minute)}%`, originX: 0 }}
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.7, delay: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
+            />
+          </div>
+        )}
       </div>
     </div>
   );
 }
+
+/** How far through a period a minute of the day is, from 0 to 100. */
+const progress = (p: Period, minute: number) => {
+  const start = toMinutes(p.start);
+  return (100 * Math.max(0, minute - start)) / (toMinutes(p.end) - start);
+};
 
 interface ClassBlockProps {
   slot: WithId<Slot>;
@@ -175,8 +193,10 @@ function ClassBlock({ slot, course, style }: ClassBlockProps) {
       style={style}
       onClick={() => openEdit('slot', slot.id)}
     >
-      <b>{course.title}</b>
+      <b>{course.code || course.title}</b>
+      {course.code && <span>{course.title}</span>}
       <span>{joinCommas(slot.what, slot.room)}</span>
+      {course.teacher && <span className="who">{course.teacher}</span>}
     </button>
   );
 }

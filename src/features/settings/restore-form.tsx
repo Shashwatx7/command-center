@@ -2,7 +2,7 @@ import type { FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { plural } from '@/lib/dates';
 import type { Item } from '@/lib/types';
-import { putItem } from '@/store/planner';
+import { getItems, putItem } from '@/store/planner';
 import { closeDialog, toast } from '@/store/ui';
 import { fromBackup } from './backup';
 
@@ -15,7 +15,9 @@ export function RestoreForm() {
     } catch {
       return toast('That is not a backup from this page.');
     }
-    if (!pairs.every(([id, item]) => putItem(id, item))) return;
+    // details the backup does not mention are kept
+    const merge = (id: string, item: Item) => ({ ...getItems()[id], ...item }) as Item;
+    if (!pairs.every(([id, item]) => putItem(id, merge(id, item)))) return;
     closeDialog();
     toast(`Restored ${plural(pairs.length, 'item')}`);
   };

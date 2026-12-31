@@ -108,26 +108,81 @@ export function nextClass(items: Items, course?: string): NextClass | null {
   return null;
 }
 
-export interface PlacedSlot {
-  slot: WithId<Slot>;
-  column: number;
-  columns: number;
+/** One row of the week: a teaching period, or the lunch break. */
+export interface Period {
+  start: string;
+  end: string;
+  isLunch?: boolean;
 }
 
-/** Puts one day's classes side by side when they overlap. */
-export function placeSlots(slots: WithId<Slot>[]): PlacedSlot[] {
-  const sorted = [...slots].sort((a, b) => a.start.localeCompare(b.start));
-  const ends: number[] = [];
-  const columns = sorted.map((s) => {
-    const free = ends.findIndex((e) => e <= toMinutes(s.start));
-    const i = free < 0 ? ends.length : free;
-    ends[i] = endOf(s);
-    return i;
-  });
-  return sorted.map((slot, i) => {
-    const overlaps = sorted.some(
-      (o) => o !== slot && toMinutes(o.start) < endOf(slot) && endOf(o) > toMinutes(slot.start),
-    );
-    return { slot, column: overlaps ? columns[i] : 0, columns: overlaps ? ends.length : 1 };
-  });
+/** The college's teaching periods. */
+const PERIODS: Period[] = [
+  { start: '08:00', end: '08:55' },
+  { start: '09:00', end: '09:55' },
+  { start: '10:00', end: '10:55' },
+  { start: '11:05', end: '12:00' },
+  { start: '12:05', end: '13:00' },
+  { start: '13:00', end: '14:00', isLunch: true },
+  { start: '14:00', end: '14:55' },
+  { start: '15:00', end: '15:55' },
+  { start: '16:05', end: '17:00' },
+  { start: '17:05', end: '18:00' },
+  { start: '18:05', end: '19:00' },
+];
+
+/** The rows to show: the college's periods, plus whole hours for classes earlier or later. */
+export function periodsFor(slots: Slot[]): Period[] {
+  const first = Math.min(8, ...slots.map((s) => Math.floor(toMinutes(s.start) / 60)));
+  const last = Math.max(19, ...slots.map((s) => Math.ceil(endOf(s) / 60)));
+  const hours = (from: number, to: number): Period[] =>
+    Array.from({ length: to - from }, (_, i) => ({
+      start: toClock((from + i) * 60),
+      end: from + i === 23 ? '23:59' : toClock((from + i + 1) * 60),
+    }));
+  return [...hours(first, 8), ...PERIODS, ...hours(19, last)];
+}
+
+/** Classes that share rows. Classes in one single row stack; longer ones stand side by side. */
+export interface SlotGroup {
+  /** rows covered, the last one included */
+  from: number;
+  to: number;
+  columns: number;
+  slots: { slot: WithId<Slot>; from: number; to: number; column: number }[];
+}
+
+/** Puts one day's classes into the rows they cover. */
+export function groupSlots(slots: WithId<Slot>[], periods: Period[]): SlotGroup[] {
+  const placed = slots
+    .map((slot) => {
+      const covers = (p: Period) =>
+        toMinutes(p.start) < endOf(slot) && toMinutes(p.end) > toMinutes(slot.start);
+      const from = periods.findIndex(covers);
+      // a class that fits between two periods goes with the later one
+      const next = periods.findIndex((p) => toMinutes(p.start) >= toMinutes(slot.start));
+      return from < 0
+        ? { slot, from: Math.max(0, next), to: Math.max(0, next), column: 0 }
+        : { slot, from, to: periods.findLastIndex(covers), column: 0 };
+    })
+    .sort((a, b) => a.from - b.from || a.slot.start.localeCompare(b.slot.start));
+
+  const groups: SlotGroup[] = [];
+  for (const p of placed) {
+    const group = groups.at(-1);
+    if (group && p.from <= group.to) {
+      group.slots.push(p);
+      group.to = Math.max(group.to, p.to);
+    } else groups.push({ from: p.from, to: p.to, columns: 1, slots: [p] });
+  }
+  for (const group of groups) {
+    if (group.from === group.to) continue;
+    const lastRow: number[] = [];
+    for (const p of group.slots) {
+      const free = lastRow.findIndex((row) => row < p.from);
+      p.column = free < 0 ? lastRow.length : free;
+      lastRow[p.column] = p.to;
+    }
+    group.columns = lastRow.length;
+  }
+  return groups;
 }

@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   countClasses,
+  groupSlots,
   nextClass,
-  placeSlots,
+  periodsFor,
   teachingDays,
   weekdayOn,
   whyNoClasses,
@@ -49,17 +50,39 @@ describe('next class', () => {
   });
 });
 
-it('puts overlapping classes side by side', () => {
-  const day = [
-    { ...slot({ start: '09:00', end: '11:00' }), id: 'a' },
-    { ...slot({ start: '10:00', end: '11:00' }), id: 'b' },
-    { ...slot({ start: '12:00', end: '13:00' }), id: 'c' },
-  ] as WithId<Slot>[];
-  expect(placeSlots(day).map((p) => [p.slot.id, p.column, p.columns])).toEqual([
-    ['a', 0, 2],
-    ['b', 1, 2],
-    ['c', 0, 1],
-  ]);
+describe('the week in periods', () => {
+  const place = (...times: [string, string, string][]) => {
+    const day = times.map(([id, start, end]) => ({ ...slot({ start, end }), id }));
+    const periods = periodsFor(day as WithId<Slot>[]);
+    return groupSlots(day as WithId<Slot>[], periods).map((g) => ({
+      rows: `${periods[g.from].start}-${periods[g.to].end}`,
+      columns: g.columns,
+      ids: g.slots.map((p) => p.slot.id + p.column).join(' '),
+    }));
+  };
+
+  it('stacks two classes in the same period', () => {
+    expect(place(['a', '16:05', '17:00'], ['b', '16:05', '17:00'])).toEqual([
+      { rows: '16:05-17:00', columns: 1, ids: 'a0 b0' },
+    ]);
+  });
+
+  it('stretches a lab over its periods and puts clashes beside it', () => {
+    expect(
+      place(['lab', '11:05', '13:00'], ['x', '12:05', '13:00'], ['y', '14:00', '14:55']),
+    ).toEqual([
+      { rows: '11:05-13:00', columns: 2, ids: 'lab0 x1' },
+      { rows: '14:00-14:55', columns: 1, ids: 'y0' },
+    ]);
+  });
+
+  it('keeps classes at other times', () => {
+    expect(place(['a', '09:00', '10:00'])[0].rows).toBe('09:00-09:55');
+    expect(place(['a', '10:55', '11:05'])[0].rows).toBe('11:05-12:00');
+    expect(place(['a', '07:30', '08:00'])[0].rows).toBe('07:00-08:00');
+    expect(place(['a', '20:00', '21:00'])[0].rows).toBe('20:00-21:00');
+    expect(place(['a', '23:00', '23:59'])[0].rows).toBe('23:00-23:59');
+  });
 });
 
 it('gathers a day from every part of the planner', () => {
