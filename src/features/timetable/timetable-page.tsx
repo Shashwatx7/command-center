@@ -3,7 +3,6 @@ import { Fragment, useEffect, useRef, type CSSProperties } from 'react';
 import { PageHeader } from '@/components/shared/headings';
 import { StartPanel } from '@/components/shared/start-panel';
 import { Button } from '@/components/ui/button';
-import { subjectType } from '@/features/subjects/subject-type';
 import { useMinute } from '@/lib/clock';
 import { minuteOfDay, today, toMinutes, WEEK_ORDER, WEEKDAYS } from '@/lib/dates';
 import { all, get } from '@/lib/items';
@@ -14,10 +13,8 @@ import { openEdit, openForm } from '@/store/ui';
 import { groupSlots, nextClass, periodsFor, weekdayOn, type Period } from './semester';
 import { SemesterMap } from './semester-map';
 
-const slotTone = (c: Course | null, s: Slot) => {
-  if (subjectType(c) === 'Lab only' || s.what === 'Lab') return 'lab';
-  return subjectType(c) === 'Project' || s.what === 'Project meeting' ? 'pro' : '';
-};
+/** Lectures are white, labs grey and tutorials striped. */
+const slotTone = (s: Slot) => ({ Lab: 'lab', Tutorial: 'tut' })[s.what ?? ''];
 
 export function TimetablePage() {
   useMinute();
@@ -57,15 +54,15 @@ export function TimetablePage() {
       <div className="key">
         <span>
           <i />
-          Lecture or tutorial
+          Lecture
         </span>
         <span>
           <i className="lab" />
           Lab
         </span>
         <span>
-          <i className="pro" />
-          Project
+          <i className="tut" />
+          Tutorial
         </span>
       </div>
       <SemesterMap />
@@ -189,7 +186,7 @@ function ClassBlock({ slot, course, style }: ClassBlockProps) {
   return (
     <button
       type="button"
-      className={cn('cls', slotTone(course, slot))}
+      className={cn('cls', slotTone(slot))}
       style={style}
       onClick={() => openEdit('slot', slot.id)}
     >

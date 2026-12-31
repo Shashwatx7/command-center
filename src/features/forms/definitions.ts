@@ -165,7 +165,7 @@ export const FORMS: Record<FormKind, FormDef> = {
     noun: 'class',
     fields: (_, items) => [
       f('course', 'Subject', courseOptions(items), required),
-      f('what', 'Kind of class', ['Lecture', 'Tutorial', 'Lab', 'Project meeting']),
+      f('what', 'Kind of class', ['Lecture', 'Lab', 'Tutorial']),
       f(
         'wd',
         'Day',
