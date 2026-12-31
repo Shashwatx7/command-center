@@ -1,6 +1,6 @@
 import { PIPELINES } from '@/lib/constants';
 import { addDays, daysBetween, relativeDay, today, type IsoDate } from '@/lib/dates';
-import { all, get } from '@/lib/items';
+import { get } from '@/lib/items';
 import { parseQuickAdd } from '@/lib/quick-add';
 import { addItem, getItems, patchItem, putItem } from './planner';
 import { toast } from './ui';
@@ -65,22 +65,6 @@ export function advancePost(id: string) {
   const was = { stage: p.stage, doneAt: p.doneAt || '' };
   if (patchItem<'post'>(id, { stage: next, doneAt: next === stages.at(-1) ? today() : '' }))
     toast(`"${p.title}" moved to ${next.toLowerCase()}`, () => patchItem<'post'>(id, was));
-}
-
-/** Starts a reel idea from every published article. */
-export function reuseArticles() {
-  all(getItems(), 'post')
-    .filter((p) => p.channel === 'Writing' && p.stage === 'Published')
-    .forEach((p) =>
-      addItem('post', {
-        title: p.title,
-        channel: 'Instagram',
-        stage: 'Idea',
-        due: '',
-        url: '',
-        notes: `Based on ${p.url || 'the article'}`,
-      }),
-    );
 }
 
 export function countClass(id: string, went: boolean) {

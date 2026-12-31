@@ -11,7 +11,7 @@ import { useToday } from '@/lib/clock';
 import { daysBetween, formatDate, plural } from '@/lib/dates';
 import { all, byDue } from '@/lib/items';
 import type { Aim, Post, WithId } from '@/lib/types';
-import { advancePost, reuseArticles } from '@/store/actions';
+import { advancePost } from '@/store/actions';
 import { useItems } from '@/store/planner';
 import { openEdit, openForm } from '@/store/ui';
 import { WorkHeader } from './work-header';
@@ -115,29 +115,23 @@ export const WritingPage = () => (
   />
 );
 
-export function InstagramPage() {
-  const hasArticles = all(useItems(), 'post').some(
-    (p) => p.channel === 'Writing' && p.stage === 'Published',
-  );
-  return (
-    <Pipeline
-      page="instagram"
-      channel="Instagram"
-      addLabel="New reel"
-      empty={
-        <StartPanel
-          title="Plan your first reel"
-          text="Reels on software and AI, each moving from idea to script, recording, editing and published. Your published guides already have a tested example and a result to show, so they make good first reels."
-        >
-          <Button variant="primary" onClick={() => openForm('post', { channel: 'Instagram' })}>
-            Add a reel idea
-          </Button>
-          {hasArticles && <Button onClick={reuseArticles}>Use my guides as reel ideas</Button>}
-        </StartPanel>
-      }
-    />
-  );
-}
+export const InstagramPage = () => (
+  <Pipeline
+    page="instagram"
+    channel="Instagram"
+    addLabel="New reel"
+    empty={
+      <StartPanel
+        title="Plan your first reel"
+        text="Each reel moves from idea to script, recording, editing and published."
+      >
+        <Button variant="primary" onClick={() => openForm('post', { channel: 'Instagram' })}>
+          Add a reel idea
+        </Button>
+      </StartPanel>
+    }
+  />
+);
 
 export function LfxPage() {
   const aim = all(useItems(), 'aim').find((a) => a.for === 'lfx');
