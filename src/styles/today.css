@@ -2,7 +2,7 @@
 @layer components {
   .hero {
     margin: calc(-1 * clamp(20px, 3vw, 32px)) calc(-1 * clamp(16px, 3vw, 32px)) 28px;
-    background: radial-gradient(70% 90% at 74% 78%, #0b1470, #141619);
+    background: radial-gradient(70% 90% at 74% 78%, var(--wine), var(--bg));
     border-bottom: 1px solid var(--line);
     position: relative;
     overflow: hidden;
@@ -20,7 +20,7 @@
     margin: 8px 0 12px;
   }
   .hero p {
-    color: #d6d7de;
+    color: #dcdadc;
   }
   .hero-art,
   .hero-art canvas {

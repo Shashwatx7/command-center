@@ -22,7 +22,7 @@
   }
   .tt-grid > h3.on {
     color: var(--bg);
-    background: var(--blue);
+    background: var(--crimson);
   }
   .tt-corner {
     padding: 10px 12px;
@@ -99,9 +99,9 @@
     padding: 5px 8px;
     text-align: start;
     overflow: hidden;
-    background: var(--dim);
-    color: var(--bg);
-    border-color: var(--dim);
+    background: var(--slate);
+    color: var(--ink);
+    border-color: var(--slate);
     line-height: 1.25;
     font-size: 14px;
     display: flex;
@@ -110,9 +110,9 @@
     border-radius: 6px;
   }
   .cls:hover {
-    background-color: #cfd0d8;
+    background-color: #626265;
     z-index: 2;
-    box-shadow: 0 0 24px #b3b4bd40;
+    box-shadow: 0 0 24px #00000080;
   }
   .cls b {
     font-weight: 600;
@@ -127,13 +127,13 @@
   }
   .cls.lab,
   .key .lab {
-    background: var(--blue);
+    background: var(--crimson);
     color: var(--ink);
-    border-color: var(--blue);
+    border-color: var(--crimson);
   }
   .cls.tut,
   .key .tut {
-    background: repeating-linear-gradient(135deg, var(--navy) 0 6px, #0b1263 6px 12px);
+    background: repeating-linear-gradient(135deg, var(--wine) 0 6px, #5a1a28 6px 12px);
     color: var(--ink);
     border-color: var(--glow);
   }
@@ -155,7 +155,7 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--blue);
+    background: var(--crimson);
     animation: halo 2.6s infinite;
   }
   .key {
@@ -175,8 +175,8 @@
     width: 16px;
     height: 16px;
     border-radius: 4px;
-    background: var(--dim);
-    border: 1px solid var(--dim);
+    background: var(--slate);
+    border: 1px solid var(--slate);
   }
   .sem {
     display: grid;
@@ -211,21 +211,21 @@
     scale: 1.25;
   }
   i.on {
-    background: var(--dim) !important;
+    background: var(--slate) !important;
   }
   i.past {
-    background: var(--line) !important;
+    background: #2b2b2f !important;
   }
   i.ex {
     background: repeating-linear-gradient(
       135deg,
-      var(--blue) 0 4px,
-      var(--navy) 4px 8px
+      var(--crimson) 0 4px,
+      var(--wine) 4px 8px
     ) !important;
     border: 1px solid var(--glow);
   }
   i.on {
-    color: var(--bg) !important;
+    color: var(--ink) !important;
   }
   .sem :is(i.past, i.ex) {
     color: var(--ink);
@@ -235,7 +235,7 @@
     border: 1px dashed var(--mid) !important;
   }
   .sem i.none {
-    background: #1a1c22;
+    background: #1f1f22;
   }
   i.sw {
     box-shadow: inset 0 0 0 3px var(--glow);

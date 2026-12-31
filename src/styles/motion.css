@@ -56,11 +56,11 @@
   }
   @keyframes halo {
     0% {
-      box-shadow: 0 0 0 0 #7f8fff80;
+      box-shadow: 0 0 0 0 #ff5f8d80;
     }
     70%,
     100% {
-      box-shadow: 0 0 0 9px #7f8fff00;
+      box-shadow: 0 0 0 9px #ff5f8d00;
     }
   }
 }

@@ -69,7 +69,7 @@
       right: 16px;
       bottom: 18px;
       z-index: 8;
-      background: var(--blue);
+      background: var(--crimson);
       color: var(--ink);
       border-color: var(--glow);
       min-height: 52px;
@@ -79,7 +79,7 @@
       box-shadow: 0 10px 40px #000;
     }
     .dock-button:hover {
-      background: var(--blue);
+      background: var(--crimson);
     }
     .app.dock .dock-button {
       display: none;

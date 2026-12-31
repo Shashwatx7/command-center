@@ -1,19 +1,23 @@
 /* Design tokens. Tailwind turns these into classes such as bg-panel, text-dim and font-mono. */
 @theme {
-  /* Shashwat's palette: 141619, 2c2e3a, 050a44, 0a21c0 and b3b4bd. The rest are shades between. */
-  --color-bg: #141619;
-  --color-panel: #1c1e25;
-  --color-soft: #2c2e3a;
-  --color-line: #3a3d4c;
-  --color-mid: #6d7084;
-  --color-dim: #b3b4bd;
-  --color-ink: #f2f2f6;
-  /* solid blue: buttons, labs, today and whatever is chosen; the text on it is ink */
-  --color-blue: #0a21c0;
-  /* the same blue, light enough for thin lines on dark */
-  --color-glow: #7f8fff;
-  /* tutorials, exams and events */
-  --color-navy: #050a44;
+  /* Shashwat's palette: 1a1a1d, 4e4e50, 6f2232, 950740 and c3073f. The rest are shades between. */
+  --color-bg: #1a1a1d;
+  --color-panel: #222226;
+  --color-soft: #2f2f33;
+  --color-line: #3e3e42;
+  --color-mid: #7b7b80;
+  --color-dim: #bcbcc1;
+  --color-ink: #f5f3f4;
+  /* lectures and class days */
+  --color-slate: #4e4e50;
+  /* tutorials, events and exams */
+  --color-wine: #6f2232;
+  /* highlights, priority and pressed buttons */
+  --color-berry: #950740;
+  /* buttons, labs, today and whatever is chosen */
+  --color-crimson: #c3073f;
+  /* the same crimson, light enough for thin lines on dark */
+  --color-glow: #ff5f8d;
   --font-sans: 'Geist Variable', system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, Consolas, monospace;
   --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -29,9 +33,11 @@
     --mid: var(--color-mid);
     --dim: var(--color-dim);
     --ink: var(--color-ink);
-    --blue: var(--color-blue);
+    --slate: var(--color-slate);
+    --wine: var(--color-wine);
+    --berry: var(--color-berry);
+    --crimson: var(--color-crimson);
     --glow: var(--color-glow);
-    --navy: var(--color-navy);
     --mono: var(--font-mono);
     --ease: var(--ease-snap);
   }

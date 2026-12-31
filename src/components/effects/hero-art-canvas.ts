@@ -12,9 +12,9 @@ interface Point {
 }
 
 const PUSH_RADIUS = 80;
-const SILVER = '#d6d7de';
-const GLOW = '#7f8fff';
-const WATER = '#5468ff';
+const SILVER = '#e4e0e2';
+const GLOW = '#ff5f8d';
+const WATER = '#ff5f8d';
 
 /** Draws the building on a hidden canvas, for its pixels to become points. */
 function paintBuilding(g: CanvasRenderingContext2D) {

@@ -105,15 +105,15 @@
     position: absolute;
     left: 0;
     top: 0;
-    background: var(--blue);
+    background: var(--crimson);
     border-radius: 8px;
-    box-shadow: 0 0 28px #0a21c0a0;
+    box-shadow: 0 0 28px #c3073f80;
   }
 
   .topbar {
     padding: 12px clamp(16px, 3vw, 32px);
     border-bottom: 1px solid var(--line);
-    background: #141619e6;
+    background: #1a1a1de6;
     backdrop-filter: blur(12px);
     position: sticky;
     top: 0;
