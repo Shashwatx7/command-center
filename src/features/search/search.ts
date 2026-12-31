@@ -12,8 +12,6 @@ export function routeOf(items: Items, o: WithId<Item>): string {
       return `${o.kind}-${o.id}`;
     case 'course':
       return `subject-${o.id}`;
-    case 'mat':
-      return `subject-${o.course}`;
     case 'task':
       if (get(items, 'project', o.project)) return `project-${o.project}`;
       if (get(items, 'course', o.course)) return `subject-${o.course}`;
@@ -39,8 +37,6 @@ export function kindLabel(items: Items, o: Item): string {
       return 'application';
     case 'course':
       return 'subject';
-    case 'mat':
-      return 'content';
     case 'track':
       return 'topics';
     case 'post':
@@ -54,7 +50,17 @@ export function kindLabel(items: Items, o: Item): string {
   }
 }
 
-const SEARCHED = ['title', 'body', 'summary', 'notes', 'log', 'role', 'code'] as const;
+const SEARCHED = [
+  'title',
+  'body',
+  'summary',
+  'notes',
+  'log',
+  'role',
+  'code',
+  'syllabus',
+  'scheme',
+] as const;
 
 export function searchItems(items: Items, query: string, limit = 7): WithId<Item>[] {
   const q = query.trim().toLowerCase();

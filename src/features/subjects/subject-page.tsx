@@ -1,16 +1,12 @@
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { AgendaRow } from '@/components/shared/agenda-row';
-import { AnimatedList, AnimatedRow } from '@/components/shared/animated-list';
 import { Empty, NotFound, PageHeader, SectionHeader } from '@/components/shared/headings';
 import { LiveNotes } from '@/components/shared/live-notes';
 import { TaskList } from '@/components/shared/task-row';
-import { WebLink } from '@/components/shared/web-link';
 import { Button } from '@/components/ui/button';
-import { Chips } from '@/components/ui/chips';
 import { Meter } from '@/components/ui/meter';
 import { countClasses, nextClass, slotsOf } from '@/features/timetable/semester';
 import { useMinute, useToday } from '@/lib/clock';
-import { MATERIAL_KINDS } from '@/lib/constants';
 import { plural, relativeDay, WEEKDAYS } from '@/lib/dates';
 import { all, byDue, get, isOpen, projectHealth, settingsOf } from '@/lib/items';
 import type { Course, Items, Kind, WithId } from '@/lib/types';
@@ -34,7 +30,6 @@ export function SubjectPage({ id }: { id: string }) {
   if (!course) return <NotFound what="Subject" back="subjects" label="See all subjects" />;
 
   const type = subjectType(course);
-  const mainKind = MATERIAL_KINDS[type][0];
   const hasProjects = all(items, 'project').some((p) => p.course === id);
   const part = { course, items };
   const tasks = all(items, 'task')
@@ -48,9 +43,6 @@ export function SubjectPage({ id }: { id: string }) {
       </p>
       <PageHeader title={course.title}>
         <Button onClick={() => openEdit('course', id)}>Edit subject</Button>
-        <Button variant="primary" onClick={() => openForm('mat', { course: id, type: mainKind })}>
-          Add {mainKind.toLowerCase()}
-        </Button>
       </PageHeader>
       <p className="dim">
         <span className="tag">{type}</span>{' '}
@@ -64,7 +56,7 @@ export function SubjectPage({ id }: { id: string }) {
       <div className="cols">
         <div>
           {type === 'Project' && <Projects {...part} />}
-          <Contents {...part} />
+          <Writing course={course} />
           {type !== 'Project' && hasProjects && <Projects {...part} />}
           <section>
             <SectionHeader title="To do">
@@ -85,7 +77,7 @@ export function SubjectPage({ id }: { id: string }) {
           key={id}
           label="Quick notes"
           className="mt-3 min-h-[150px]"
-          placeholder="Grading policy, important topics, doubts to ask"
+          placeholder="Important topics, doubts to ask"
           value={notesOf(course)}
           onChange={(log) => patchItem<'course'>(id, { log, marks: marksOf(course) }, true)}
         />
@@ -183,53 +175,30 @@ function Projects({ course, items }: PartProps) {
   );
 }
 
-function Contents({ course, items }: PartProps) {
-  const [chosen, setChosen] = useState('');
-  const type = subjectType(course);
-  const list = all(items, 'mat')
-    .filter((x) => x.course === course.id)
-    .sort((a, b) => (b.created || '').localeCompare(a.created || '') || b.id.localeCompare(a.id));
-  const kinds = [...new Set(list.map((x) => x.type ?? ''))];
-  const kind = kinds.includes(chosen) ? chosen : '';
-  return (
-    <section>
-      <SectionHeader title={type === 'Lab only' ? 'Experiments and content' : 'Content'}>
-        <AddTo course={course.id} kind="mat" label="Add content" />
-      </SectionHeader>
-      {!list.length && (
-        <>
-          <Empty>Nothing here yet. Start with one of these:</Empty>
-          <div className="chips pt-0">
-            {MATERIAL_KINDS[type].map((k) => (
-              <Button key={k} onClick={() => openForm('mat', { course: course.id, type: k })}>
-                {k}
-              </Button>
-            ))}
-          </div>
-        </>
-      )}
-      {kinds.length > 1 && (
-        <Chips
-          value={kind}
-          onChange={setChosen}
-          options={['', ...kinds].map((k) => ({ value: k, label: k || 'All' }))}
-        />
-      )}
-      <AnimatedList>
-        {list
-          .filter((x) => !kind || x.type === kind)
-          .map((x) => (
-            <AnimatedRow className="row" key={x.id}>
-              <Button variant="row" onClick={() => openEdit('mat', x.id)}>
-                {x.title}
-                <small>{joinDots(x.type, x.body?.slice(0, 80))}</small>
-              </Button>
-              <WebLink href={x.url} />
-            </AnimatedRow>
-          ))}
-      </AnimatedList>
+const WRITING = [
+  { field: 'syllabus', title: 'Syllabus', placeholder: 'Write or paste the units and topics' },
+  {
+    field: 'scheme',
+    title: 'Marks distribution',
+    placeholder: 'How the marks are split: quizzes, mid-term, end-term, practical',
+  },
+] as const;
+
+/** Places to write the syllabus and how the marks are split. They grow with the text. */
+function Writing({ course }: { course: WithId<Course> }) {
+  return WRITING.map(({ field, title, placeholder }) => (
+    <section key={field}>
+      <SectionHeader title={title} />
+      <LiveNotes
+        key={course.id}
+        label={title}
+        className="mt-3 field-sizing-content min-h-[150px]"
+        placeholder={placeholder}
+        value={course[field] ?? ''}
+        onChange={(text) => patchItem<'course'>(course.id, { [field]: text }, true)}
+      />
     </section>
-  );
+  ));
 }
 
 function ClassTimes({ course, items }: PartProps) {

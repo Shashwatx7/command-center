@@ -78,6 +78,9 @@ export interface Course extends Base {
   /** quick notes; older data kept attendance marks here too, see features/subjects/attendance */
   log?: string | Record<string, string>;
   notes?: string;
+  syllabus?: string;
+  /** how the marks are split */
+  scheme?: string;
 }
 export interface Slot extends Base {
   kind: 'slot';

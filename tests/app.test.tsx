@@ -69,6 +69,22 @@ describe('the app', () => {
     }
   });
 
+  it('has places to write the syllabus and marks distribution of a subject', async () => {
+    open({ c1: course({ credits: '4', log: 'Bring the data book' }) });
+    render(<App />, { wrapper: StrictMode });
+    go('subject-c1');
+    const user = userEvent.setup();
+    await user.type(await screen.findByLabelText('Syllabus'), 'Unit 1: Shafts{Enter}Unit 2: Gears');
+    await user.type(screen.getByLabelText('Marks distribution'), 'Mid-term 30');
+    expect(get(getItems(), 'course', 'c1')).toMatchObject({
+      syllabus: 'Unit 1: Shafts\nUnit 2: Gears',
+      scheme: 'Mid-term 30',
+      log: 'Bring the data book',
+      credits: '4',
+    });
+    expect(screen.queryByText('Content')).not.toBeInTheDocument();
+  });
+
   it('merges a class with the next period, undoes it and splits it again', async () => {
     const lab = { what: 'Lab', wd: '2', room: 'L1' };
     open({

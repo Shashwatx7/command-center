@@ -5,8 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Meter } from '@/components/ui/meter';
 import { nextClass } from '@/features/timetable/semester';
 import { useMinute } from '@/lib/clock';
-import { plural } from '@/lib/dates';
-import { all, coursesOf, settingsOf } from '@/lib/items';
+import { coursesOf, settingsOf } from '@/lib/items';
 import type { Course, WithId } from '@/lib/types';
 import { cn, joinCommas } from '@/lib/utils';
 import { useItems } from '@/store/planner';
@@ -39,7 +38,7 @@ export function SubjectsPage() {
       ) : (
         <StartPanel
           title="Add this semester’s subjects"
-          text="Each one gets its own page for content, class times, attendance, marks and exams."
+          text="Each one gets its own page for the syllabus, class times, attendance, marks and exams."
         >
           {add('Add a subject')}
         </StartPanel>
@@ -52,7 +51,6 @@ function SubjectCard({ course }: { course: WithId<Course> }) {
   const items = useItems();
   const a = attendanceOf(course, settingsOf(items).min);
   const next = nextClass(items, course.id);
-  const contents = all(items, 'mat').filter((m) => m.course === course.id).length;
   return (
     <div className="proj">
       <div className="split small">
@@ -74,10 +72,7 @@ function SubjectCard({ course }: { course: WithId<Course> }) {
         {a.percent !== null && `${a.percent.toFixed(0)}% attendance. `}
         {a.advice}
       </span>
-      <div className="split">
-        <ClassCounter course={course.id} />
-        <span className="small self-center">{plural(contents, 'item')}</span>
-      </div>
+      <ClassCounter course={course.id} className="justify-start" />
     </div>
   );
 }
