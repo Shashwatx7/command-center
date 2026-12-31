@@ -141,6 +141,8 @@
     .steps li {
       padding: 8px 6px;
       font-size: 13px;
+      flex: 1 1 auto;
+      overflow-wrap: normal;
     }
     .sem {
       gap: 3px;

@@ -73,7 +73,7 @@ export const PROJECT_PLANS: Record<string, [string, number][]> = {
 /** Stages each kind of content moves through. The last one means finished. */
 export const PIPELINES: Record<string, string[]> = {
   Writing: ['Idea', 'Drafting', 'Editing', 'Published'],
-  YouTube: ['Idea', 'Script', 'Recording', 'Editing', 'Published'],
+  Instagram: ['Idea', 'Script', 'Recording', 'Editing', 'Published'],
   LFX: ['Found', 'Working', 'In review', 'Merged'],
 };
 

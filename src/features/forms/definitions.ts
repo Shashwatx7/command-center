@@ -82,7 +82,11 @@ export const FORMS: Record<FormKind, FormDef> = {
       f('due', 'Target date', 'date'),
       f('url', 'Link', 'url'),
       f('pay', 'Amount earned', 'number'),
-      f('notes', 'Notes, outline or script', 'area'),
+      f(
+        'notes',
+        v.channel === 'Instagram' ? 'Hook, script or caption' : 'Notes or outline',
+        'area',
+      ),
     ],
   },
   aim: {

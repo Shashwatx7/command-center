@@ -25,7 +25,7 @@ interface PipelineProps {
   empty: ReactNode;
 }
 
-/** One kind of work moving through its stages: articles, videos or LFX contributions. */
+/** One kind of work moving through its stages: articles, reels or LFX contributions. */
 function Pipeline({ page, channel, addLabel, intro, empty }: PipelineProps) {
   const posts = all(useItems(), 'post').filter((p) => p.channel === channel);
   const stages = PIPELINES[channel];
@@ -115,24 +115,24 @@ export const WritingPage = () => (
   />
 );
 
-export function YouTubePage() {
+export function InstagramPage() {
   const hasArticles = all(useItems(), 'post').some(
     (p) => p.channel === 'Writing' && p.stage === 'Published',
   );
   return (
     <Pipeline
-      page="youtube"
-      channel="YouTube"
-      addLabel="New video"
+      page="instagram"
+      channel="Instagram"
+      addLabel="New reel"
       empty={
         <StartPanel
-          title="Plan your first video"
-          text="Each video moves from idea to script, recording, editing and published. Your published guides already have a tested example and a result to show, so they make good first videos."
+          title="Plan your first reel"
+          text="Reels on software and AI, each moving from idea to script, recording, editing and published. Your published guides already have a tested example and a result to show, so they make good first reels."
         >
-          <Button variant="primary" onClick={() => openForm('post', { channel: 'YouTube' })}>
-            Add a video idea
+          <Button variant="primary" onClick={() => openForm('post', { channel: 'Instagram' })}>
+            Add a reel idea
           </Button>
-          {hasArticles && <Button onClick={reuseArticles}>Use my guides as video ideas</Button>}
+          {hasArticles && <Button onClick={reuseArticles}>Use my guides as reel ideas</Button>}
         </StartPanel>
       }
     />

@@ -7,7 +7,7 @@ export const PAGES = [
   'timetable',
   'work',
   'writing',
-  'youtube',
+  'instagram',
   'lfx',
   'notebook',
   'calendar',
@@ -22,7 +22,11 @@ export interface Route {
   id?: string;
 }
 
-const RENAMED: Record<string, string> = { projects: 'work', opensource: 'lfx' };
+const RENAMED: Record<string, string> = {
+  projects: 'work',
+  opensource: 'lfx',
+  youtube: 'instagram',
+};
 
 export function parseHash(hash: string): Route {
   const h = hash.replace(/^#/, '');

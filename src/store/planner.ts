@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { plural, today } from '@/lib/dates';
-import { isRetired } from '@/lib/items';
+import { isRetired, withNewNames } from '@/lib/items';
 import { writeLocal } from '@/lib/storage';
 import type { Item, ItemOf, Items, Kind } from '@/lib/types';
 import { toast } from './ui';
@@ -57,7 +57,7 @@ export function disconnect(notice: string) {
 export function receive(docs: readonly (readonly [string, Item])[], complete: boolean) {
   const { items } = usePlanner.getState();
   const next: Record<string, Item> = complete ? {} : { ...items };
-  for (const [id, item] of docs) if (!pending.has(id)) next[id] = item;
+  for (const [id, item] of docs) if (!pending.has(id)) next[id] = withNewNames(item);
   for (const [id, item] of pending) {
     if (item) next[id] = item;
     else delete next[id];

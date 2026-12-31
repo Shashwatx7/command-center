@@ -1,4 +1,4 @@
-import { isRetired } from '@/lib/items';
+import { isRetired, withNewNames } from '@/lib/items';
 import type { Item, Items, Kind } from '@/lib/types';
 
 const KINDS: ReadonlySet<string> = new Set<Kind>([
@@ -37,5 +37,5 @@ export function fromBackup(text: string): [string, Item][] {
       !isRetired(x[1] as Item),
   );
   if (!usable.length) throw new Error('nothing to restore');
-  return usable;
+  return usable.map(([id, item]) => [id, withNewNames(item)]);
 }

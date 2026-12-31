@@ -67,14 +67,14 @@ export function advancePost(id: string) {
     toast(`"${p.title}" moved to ${next.toLowerCase()}`, () => patchItem<'post'>(id, was));
 }
 
-/** Starts a video idea from every published article. */
+/** Starts a reel idea from every published article. */
 export function reuseArticles() {
   all(getItems(), 'post')
     .filter((p) => p.channel === 'Writing' && p.stage === 'Published')
     .forEach((p) =>
       addItem('post', {
         title: p.title,
-        channel: 'YouTube',
+        channel: 'Instagram',
         stage: 'Idea',
         due: '',
         url: '',

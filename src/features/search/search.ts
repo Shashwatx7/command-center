@@ -27,7 +27,7 @@ export function routeOf(items: Items, o: WithId<Item>): string {
     case 'track':
       return 'placements';
     case 'post':
-      return { Writing: 'writing', YouTube: 'youtube' }[o.channel] ?? 'lfx';
+      return { Writing: 'writing', Instagram: 'instagram' }[o.channel] ?? 'lfx';
     default:
       return '';
   }

@@ -90,7 +90,7 @@ describe('the app', () => {
     const user = userEvent.setup();
     await user.click(screen.getByRole('button', { name: 'New article' }));
     const dialog = await screen.findByRole('dialog', { name: 'New item' });
-    await user.selectOptions(within(dialog).getByLabelText('Where'), 'YouTube');
+    await user.selectOptions(within(dialog).getByLabelText('Where'), 'Instagram');
     const stages = within(dialog).getByLabelText('Stage');
     expect(within(stages).getByRole('option', { name: 'Recording' })).toBeInTheDocument();
   });

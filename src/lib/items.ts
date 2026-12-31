@@ -119,3 +119,7 @@ export const isUnfinishedPost = (p: ItemOf<'post'>) => !isFinalStage(p.channel, 
 /** Projects that are not coursework. Those live on their subject's page. */
 export const ownProjects = (items: Items) =>
   all(items, 'project').filter((p) => !get(items, 'course', p.course));
+
+/** YouTube became Instagram, so anything saved under the old name moves over. */
+export const withNewNames = (o: Item): Item =>
+  o.kind === 'post' && o.channel === 'YouTube' ? { ...o, channel: 'Instagram' } : o;

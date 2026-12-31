@@ -16,7 +16,7 @@ export function WorkHeader({ current, children }: { current: string; children: R
         tabs={[
           { page: 'work', label: 'Projects', count: ownProjects(items).length },
           { page: 'writing', label: 'Writing', count: count('Writing') },
-          { page: 'youtube', label: 'YouTube', count: count('YouTube') },
+          { page: 'instagram', label: 'Instagram', count: count('Instagram') },
           { page: 'lfx', label: 'LFX', count: count('LFX') },
         ]}
       />

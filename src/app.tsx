@@ -17,7 +17,7 @@ import { SubjectPage } from '@/features/subjects/subject-page';
 import { SubjectsPage } from '@/features/subjects/subjects-page';
 import { TimetablePage } from '@/features/timetable/timetable-page';
 import { TodayPage } from '@/features/today/today-page';
-import { LfxPage, WritingPage, YouTubePage } from '@/features/work/pipeline';
+import { InstagramPage, LfxPage, WritingPage } from '@/features/work/pipeline';
 import { ProjectPage } from '@/features/work/project-page';
 import { ProjectsPage } from '@/features/work/projects-page';
 import { get } from '@/lib/items';
@@ -49,8 +49,8 @@ function pageFor({ page, id = '' }: Route) {
       return <ProjectPage id={id} />;
     case 'writing':
       return <WritingPage />;
-    case 'youtube':
-      return <YouTubePage />;
+    case 'instagram':
+      return <InstagramPage />;
     case 'lfx':
       return <LfxPage />;
     case 'notebook':
@@ -72,7 +72,7 @@ function sidebarPage({ page, id }: Route, items: Items): string {
     case 'subject':
       return 'subjects';
     case 'writing':
-    case 'youtube':
+    case 'instagram':
     case 'lfx':
       return 'work';
     case 'applications':

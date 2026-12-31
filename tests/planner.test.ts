@@ -144,6 +144,18 @@ describe('backup', () => {
   });
 });
 
+describe('work saved under YouTube', () => {
+  const old = { kind: 'post', title: 'AI tools', channel: 'YouTube', stage: 'Script' };
+
+  it('shows under Instagram, from the database and from a backup', () => {
+    open({ x: old });
+    expect(getItems().x).toMatchObject({ channel: 'Instagram', stage: 'Script' });
+    expect(routeOf(getItems(), { ...getItems().x, id: 'x' })).toBe('instagram');
+    expect(fromBackup(JSON.stringify([['x', old]]))[0][1]).toMatchObject({ channel: 'Instagram' });
+    expect(parseHash('#youtube')).toEqual({ page: 'instagram' });
+  });
+});
+
 describe('finding things', () => {
   it('searches the text of notebook pages and links to the right place', () => {
     open({
