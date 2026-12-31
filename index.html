@@ -1,48 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Command Center</title>
-<meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a0a0b">
-<link rel="stylesheet" href="app.css">
-</head>
-<body>
-<header id="side">
-  <a class="brand" href="#today">Command center</a>
-  <time id="now"></time>
-  <nav id="nav" aria-label="Sections"></nav>
-  <a class="me" href="https://shashwatx.dev" target="_blank" rel="noopener">shashwatx.dev<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-  <button class="ghost" data-act="settings">Settings</button>
-</header>
-<div id="page">
-  <div id="bar">
-    <form id="quick" autocomplete="off">
-      <label class="sr" for="q">Add a to-do or search</label>
-      <input id="q" placeholder="Add a to-do or search. Try: lab report fri !high">
-      <kbd>Ctrl K</kbd>
-      <button class="main">Add to-do</button>
-      <div id="hits" hidden></div>
-    </form>
-    <button id="dockbtn" data-act="dock" aria-controls="dock" aria-expanded="false"></button>
-  </div>
-  <p id="notice" role="status" hidden></p>
-  <main id="main" tabindex="-1"><p class="empty">Opening your planner…</p></main>
-</div>
-<aside id="dock" aria-label="Daily to-do">
-  <div class="dtop"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle id="dring" cx="22" cy="22" r="18" pathLength="100"/></svg><div><h2>Daily to-do</h2><span id="dcount" class="small"></span></div><button class="text" data-act="dock">Hide</button></div>
-  <form id="dform" autocomplete="off"><label class="sr" for="dt">New to-do for today</label><input id="dt" placeholder="What needs doing today?"><button class="main">Add</button>
-  <label class="rep" for="dr"><input type="checkbox" id="dr">Repeat every day</label></form>
-  <div id="dlist"></div>
-</aside>
-<dialog id="dlg" aria-labelledby="dlgh"></dialog>
-<div id="toast" role="status" hidden></div>
-<script src="config.js"></script>
-<script src="app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <title>Command Center</title>
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <style>
+      html {
+        background: #0a0a0b;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

@@ -1,0 +1,64 @@
+/* Project board. */
+@layer components {
+  .board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+  .lane {
+    border-radius: 12px;
+    padding: 10px;
+    min-height: 180px;
+    transition: border-color 0.2s;
+  }
+  .lane.over {
+    border-color: #fff;
+  }
+  .lane h3 {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 4px 10px;
+  }
+  .card {
+    background-color: var(--soft);
+    border-radius: 8px;
+    padding: 6px 8px;
+    margin-bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    cursor: grab;
+    transition:
+      transform 0.3s var(--ease),
+      border-color 0.2s;
+  }
+  .card:hover {
+    border-color: var(--mid);
+    transform: translateY(-2px);
+  }
+  .card .open {
+    border: 0;
+    background: none;
+    padding: 4px;
+    flex: 1 1 110px;
+    text-align: start;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .card .go {
+    padding: 6px 10px;
+    flex: none;
+  }
+  .card.just {
+    animation: pop 0.45s var(--ease);
+  }
+  .lane form {
+    display: flex;
+    gap: 6px;
+  }
+  .lane form button {
+    flex: none;
+  }
+}

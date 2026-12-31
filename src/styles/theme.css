@@ -1,0 +1,28 @@
+/* Design tokens. Tailwind turns these into classes such as bg-panel, text-dim and font-mono. */
+@theme {
+  --color-bg: #0a0a0b;
+  --color-panel: #121214;
+  --color-soft: #19191c;
+  --color-line: #2b2b30;
+  --color-mid: #5c5c64;
+  --color-dim: #a3a3ab;
+  --color-ink: #f4f4f5;
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, Consolas, monospace;
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer theme {
+  :root {
+    color-scheme: dark;
+    --bg: var(--color-bg);
+    --panel: var(--color-panel);
+    --soft: var(--color-soft);
+    --line: var(--color-line);
+    --mid: var(--color-mid);
+    --dim: var(--color-dim);
+    --ink: var(--color-ink);
+    --mono: var(--font-mono);
+    --ease: var(--ease-snap);
+  }
+}

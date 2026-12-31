@@ -1,0 +1,32 @@
+/* The opening picture on Today. */
+@layer components {
+  .hero {
+    margin: calc(-1 * clamp(20px, 3vw, 32px)) calc(-1 * clamp(16px, 3vw, 32px)) 28px;
+    background: radial-gradient(70% 90% at 74% 78%, #26262a, #0a0a0b);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    height: 360px;
+    display: flex;
+    align-items: center;
+  }
+  .hero > div:last-child {
+    position: relative;
+    padding: 0 clamp(16px, 3vw, 32px);
+    width: min(44%, 460px);
+    pointer-events: none;
+  }
+  .hero h1 {
+    margin: 8px 0 12px;
+  }
+  .hero p {
+    color: #cfcfd4;
+  }
+  .hero-art,
+  .hero-art canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
