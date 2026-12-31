@@ -798,7 +798,7 @@ function watch(loaded, failed) {
   }, () => { failed(); ready = false; notice('The connection to your data was lost. Reload the page to continue. Recent changes may not be saved.'); });
 }
 /* the version hosted outside Claude: Google sign-in and a Firestore database. Each item is stored as JSON text under users/<id>/items */
-const gate = html => { document.body.classList.add('out'); notice(''); $('main').innerHTML = `<section class="gate"><h1>Command center</h1>${html}</section>`; };
+const gate = html => { document.body.classList.add('out'); notice(''); $('main').innerHTML = `<section class="gate"><img src="icon.svg" alt="" width="64" height="64"><h1>Command center</h1>${html}</section>`; };
 async function firebase() {
   const from = window.FIREBASE_SDK || 'https://www.gstatic.com/firebasejs/13.5.1/';
   let A, F, auth, db;
