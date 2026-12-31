@@ -136,6 +136,8 @@ function Grid({ items, term: t, last, teaching, day }: GridProps) {
     if (el) el.scrollLeft = now ? now.offsetLeft - el.offsetLeft - 120 : 0;
   }, []);
 
+  const lastWeek = addDays(monday, (weeks.length - 1) * 7);
+
   const monthLabel = (w: number) => {
     const first = Array.from({ length: 7 }, (_, i) => addDays(monday, w * 7 + i)).find(
       (x) => x.endsWith('-01') || (w === 0 && x === t.start),
@@ -161,7 +163,7 @@ function Grid({ items, term: t, last, teaching, day }: GridProps) {
     return (
       <i
         key={x}
-        className={cn(tone, x === day && 'now', swap != null && 'sw')}
+        className={cn(tone, x === day && 'now', swap != null && 'sw', x >= lastWeek && 'edge')}
         title={`${formatDate(x)}: ${what}`}
       >
         {!isOutside && Number(x.slice(8))}

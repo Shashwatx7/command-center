@@ -210,6 +210,10 @@
   .sem i:hover {
     scale: 1.25;
   }
+  /* the last week grows inward, or it would push the map wider and bring up a scrollbar */
+  .sem i.edge {
+    transform-origin: right center;
+  }
   i.on {
     background: var(--slate) !important;
   }
