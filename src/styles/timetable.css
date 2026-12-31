@@ -1,0 +1,206 @@
+/* Week grid and semester map. */
+@layer components {
+  .scroll {
+    overflow-x: auto;
+    position: relative;
+  }
+  .tt-grid {
+    display: grid;
+    grid-template-columns: 56px repeat(var(--n), minmax(118px, 1fr));
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    min-width: min-content;
+  }
+  .tt-grid > h3 {
+    padding: 10px;
+    border-left: 1px solid var(--line);
+    color: var(--dim);
+  }
+  .tt-grid > h3.on {
+    color: #000;
+    background: #fff;
+  }
+  .tt-hrs span {
+    display: block;
+    height: var(--h);
+    padding: 4px 8px;
+    font: 13px var(--mono);
+    color: var(--dim);
+    border-top: 1px solid var(--line);
+  }
+  .tt-day {
+    position: relative;
+    border-left: 1px solid var(--line);
+  }
+  .hr {
+    display: block;
+    width: 100%;
+    height: var(--h);
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: none;
+    color: #0000;
+  }
+  .hr:hover,
+  .hr:focus-visible {
+    background: var(--line);
+    color: #fff;
+  }
+  .hr::before {
+    content: 'Add class';
+    font-size: 14px;
+  }
+  .hr:active {
+    transform: none;
+  }
+  .cls {
+    position: absolute;
+    min-height: 0;
+    padding: 5px 8px;
+    text-align: start;
+    overflow: hidden;
+    background: #f4f4f5;
+    color: #0a0a0b;
+    border-color: #f4f4f5;
+    line-height: 1.25;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    border-radius: 6px;
+  }
+  .cls:hover {
+    background: #fff;
+    z-index: 2;
+    box-shadow: 0 0 24px #ffffff40;
+  }
+  .cls b {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .cls span {
+    font-size: 13px;
+  }
+  .cls.lab,
+  .key .lab {
+    background: #5a5a62;
+    color: #fff;
+    border-color: #5a5a62;
+  }
+  .cls.pro,
+  .key .pro {
+    background: repeating-linear-gradient(135deg, #1f1f23 0 6px, #2b2b30 6px 12px);
+    color: #fff;
+    border-color: #8a8a92;
+  }
+  .nowline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #fff;
+    box-shadow: 0 0 12px #fff;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .nowline::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: -4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    animation: halo 2.6s infinite;
+  }
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 12px;
+    color: var(--dim);
+    font-size: 14px;
+  }
+  .key span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .key i {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: #f4f4f5;
+    border: 1px solid #8a8a92;
+  }
+  .sem {
+    display: grid;
+    grid-template-columns: 34px repeat(var(--w), minmax(0, 1fr));
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .sem b,
+  .sem span {
+    font: 13px/1.3 var(--mono);
+    color: var(--dim);
+    white-space: nowrap;
+    align-self: center;
+  }
+  .sem span {
+    overflow: visible;
+  }
+  .semwrap {
+    overflow-x: auto;
+    padding: 4px 4px 6px 0;
+  }
+  .sem i {
+    height: 30px;
+    display: grid;
+    place-items: center;
+    font: 500 14px/1 var(--mono);
+    color: var(--dim);
+    border-radius: 4px;
+    transition: scale 0.25s var(--ease);
+  }
+  .sem i:hover {
+    scale: 1.25;
+  }
+  i.on {
+    background: #f4f4f5 !important;
+  }
+  i.past {
+    background: #4a4a52 !important;
+  }
+  i.ex {
+    background: repeating-linear-gradient(135deg, #5c5c66 0 4px, #34343a 4px 8px) !important;
+    border: 1px solid #fff;
+  }
+  i.on {
+    color: #0a0a0b !important;
+  }
+  .sem :is(i.past, i.ex) {
+    color: #fff;
+  }
+  i.off {
+    background: none !important;
+    border: 1px dashed #8a8a92 !important;
+  }
+  .sem i.none {
+    background: #17171a;
+  }
+  i.sw {
+    box-shadow: inset 0 0 0 3px #77777f;
+  }
+  .sem i.now {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    animation: halo 2.6s infinite;
+  }
+  .enter .sem i {
+    animation: rise 0.5s 0.25s var(--ease) both;
+  }
+}

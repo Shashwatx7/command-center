@@ -1,0 +1,228 @@
+/* Smaller screens and reduced motion. Loaded last so it wins. */
+@layer components {
+  @media (min-width: 1180px) {
+    .app.dock {
+      grid-template-columns: 216px minmax(0, 1fr) 320px;
+    }
+    .app.dock .dock-panel {
+      position: sticky;
+      height: 100vh;
+      height: 100dvh;
+      width: auto;
+      box-shadow: none;
+      background: var(--bg);
+    }
+    .app.dock .dupe,
+    .app.dock .dock-button {
+      display: none;
+    }
+  }
+  @media (max-width: 1500px) {
+    .dock .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 900px) {
+    .app,
+    .app.dock {
+      display: block;
+    }
+    .sidebar {
+      height: auto;
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 10px 16px 8px;
+      border: 0;
+    }
+    .topbar {
+      backdrop-filter: none;
+      background: var(--bg);
+    }
+    .brand {
+      padding: 0;
+    }
+    .clock {
+      padding: 0;
+      flex: 1;
+    }
+    .nav {
+      order: 9;
+      flex: 1 0 100%;
+      width: 100%;
+      flex-direction: row;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .quick kbd {
+      display: none;
+    }
+    .quick input {
+      padding-right: 12px;
+    }
+    .dock-button {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 8;
+      background: #fff;
+      color: #0a0a0b;
+      border-color: #fff;
+      min-height: 52px;
+      padding-inline: 18px;
+      border-radius: 26px;
+      font-weight: 600;
+      box-shadow: 0 10px 40px #000;
+    }
+    .dock-button:hover {
+      background: #fff;
+    }
+    .app.dock .dock-button {
+      display: none;
+    }
+    .toast {
+      bottom: 84px;
+    }
+  }
+  @media (max-width: 900px) {
+    .nbg {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .nbl {
+      position: static;
+    }
+    .nb-pages {
+      max-height: none;
+    }
+    .nb[data-open='page'] :is(.nbl, .nb-sections),
+    .nb[data-open='list'] .nb-paper.paper {
+      display: none;
+    }
+    .nback {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .paper,
+    .paper.paper-grid {
+      display: block;
+    }
+    .ntool {
+      display: flex;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      position: static;
+      padding: 0 0 8px;
+      margin: 0 0 14px;
+      border-left: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .ntool > * {
+      flex: none;
+    }
+    .ntool button,
+    .nst {
+      width: 44px;
+      height: 44px;
+    }
+    .ntop {
+      flex-wrap: wrap;
+    }
+    .nb-title {
+      flex: 1 0 100%;
+    }
+  }
+  @media (max-width: 640px) {
+    .steps li {
+      padding: 8px 6px;
+      font-size: 13px;
+    }
+    .sem {
+      gap: 3px;
+      grid-template-columns: 36px repeat(var(--w), 28px);
+      width: max-content;
+    }
+    .sem b {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: var(--bg);
+      align-self: stretch;
+      display: grid;
+      align-items: center;
+    }
+    .clock {
+      display: none;
+    }
+    .brand {
+      flex: 1;
+    }
+    .me {
+      padding-inline: 4px;
+      margin: 0;
+    }
+    .hero {
+      height: 400px;
+      align-items: flex-start;
+    }
+    .hero > div:last-child {
+      width: 100%;
+      padding-top: 26px;
+    }
+    .board,
+    .dialog form {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lane {
+      min-height: 0;
+    }
+    .btns {
+      justify-content: flex-start;
+    }
+    .day {
+      min-height: 58px;
+      align-items: center;
+      padding: 4px 0;
+    }
+    .day .e {
+      display: none;
+    }
+    .day .c {
+      display: block;
+      font: 600 13px/1.2 var(--mono);
+    }
+    .day .small {
+      display: none;
+    }
+    .cal b {
+      text-align: center;
+      padding: 6px 0;
+    }
+    .dots {
+      width: 100%;
+    }
+    .dots button {
+      flex: 1;
+      width: auto;
+    }
+    .quick button.main {
+      padding-inline: 12px;
+    }
+    .dock-panel {
+      width: 100vw;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

@@ -1,0 +1,93 @@
+/* Dialogs and messages. */
+@layer components {
+  .dialog {
+    border: 1px solid var(--mid);
+    border-radius: 14px;
+    background: var(--panel);
+    color: var(--ink);
+    padding: 24px;
+    width: min(560px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+    box-shadow: 0 40px 120px #000;
+  }
+  .dialog-overlay {
+    background: #000000b8;
+    backdrop-filter: blur(6px);
+  }
+  .dialog input,
+  .dialog select,
+  .dialog textarea {
+    background-color: var(--bg);
+  }
+  .dialog form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .dialog label {
+    display: grid;
+    gap: 4px;
+    font-weight: 500;
+    align-content: start;
+  }
+  .wide {
+    grid-column: 1/-1;
+  }
+  .foot {
+    grid-column: 1/-1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  .foot .del {
+    margin-inline-end: auto;
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    translate: -50% 0;
+    background: #fff;
+    color: #0a0a0b;
+    border-radius: 10px;
+    padding: 8px 10px 8px 18px;
+    min-height: 52px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    z-index: 20;
+    max-width: calc(100vw - 32px);
+  }
+  .toast button {
+    background: #0a0a0b;
+    color: #fff;
+    border: 0;
+    font-weight: 600;
+  }
+}
+
+/* Opening and sign-in screen. */
+@layer components {
+  .gate {
+    min-height: 100dvh;
+    display: grid;
+    gap: 18px;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    padding: 0 clamp(16px, 3vw, 32px);
+    position: relative;
+  }
+}
+
+/* Radix hides the scrollbar behind a dialog, which nudges the page sideways. It already stops the
+   page from scrolling in another way, so the scrollbar can stay. */
+@layer base {
+  html body[data-scroll-locked] {
+    margin-right: 0 !important;
+    overflow: visible !important;
+  }
+}
