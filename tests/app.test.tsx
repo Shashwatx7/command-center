@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '@/app';
 import { PAGES } from '@/lib/router';
 import { getItems, usePlanner } from '@/store/planner';
-import { all } from '@/lib/items';
+import { all, get } from '@/lib/items';
 import { course, open, slot, term } from './helpers';
 
 const go = (hash: string) =>
@@ -67,6 +67,55 @@ describe('the app', () => {
       fireEvent.mouseDown(document.querySelector(blank)!, { clientY: 500 });
       await waitFor(() => expect(text).toHaveFocus());
     }
+  });
+
+  it('merges a class with the next period, undoes it and splits it again', async () => {
+    const lab = { what: 'Lab', wd: '2', room: 'L1' };
+    open({
+      c1: course(),
+      c2: course({ title: 'Other' }),
+      s1: slot({ ...lab, start: '09:00', end: '09:55' }),
+      s2: slot({ ...lab, start: '10:00', end: '10:55' }),
+      s3: slot({ ...lab, course: 'c2', start: '10:00', end: '10:55' }),
+    });
+    render(<App />, { wrapper: StrictMode });
+    go('timetable');
+    const user = userEvent.setup();
+    const times = () =>
+      all(getItems(), 'slot')
+        .filter((s) => s.course === 'c1')
+        .map((s) => `${s.start}-${s.end} ${s.what} ${s.room}`)
+        .sort();
+    const edit = async () =>
+      user.click((await screen.findAllByRole('button', { name: /^Machine Design/ }))[0]);
+
+    await edit();
+    await user.clear(screen.getByLabelText('Room'));
+    await user.type(screen.getByLabelText('Room'), 'L2');
+    await user.click(screen.getByRole('button', { name: 'Merge with 10:00' }));
+    expect(times()).toEqual(['09:00-10:55 Lab L2']);
+    expect(get(getItems(), 'slot', 's3')).toBeTruthy();
+
+    await user.click(screen.getByRole('button', { name: 'Undo' }));
+    expect(times()).toEqual(['09:00-09:55 Lab L1', '10:00-10:55 Lab L1']);
+
+    await edit();
+    await user.click(screen.getByRole('button', { name: 'Merge with 10:00' }));
+    await edit();
+    await user.click(screen.getByRole('button', { name: 'Split into 2' }));
+    expect(times()).toEqual(['09:00-09:55 Lab L1', '10:00-10:55 Lab L1']);
+  });
+
+  it('does not merge a class into lunch', async () => {
+    open({ c1: course(), s1: slot({ start: '12:05', end: '13:00' }) });
+    render(<App />, { wrapper: StrictMode });
+    go('timetable');
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: /^Machine Design/ }));
+    const names = within(screen.getByRole('group', { name: 'Block length' }))
+      .getAllByRole('button')
+      .map((b) => b.textContent);
+    expect(names).toEqual(['Merge with 11:05']);
   });
 
   it('adds a to-do from the box at the top and ticks it off', async () => {

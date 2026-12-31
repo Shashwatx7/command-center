@@ -20,7 +20,12 @@ export function AppDialog() {
   const items = useItems();
   // keep the last form on screen while the dialog fades out
   const [shown, setShown] = useState(dialog);
-  if (dialog && dialog !== shown) setShown(dialog);
+  // every opening gets a fresh form, even while the last one is still fading out
+  const [opening, setOpening] = useState(0);
+  if (dialog && dialog !== shown) {
+    setShown(dialog);
+    setOpening(opening + 1);
+  }
 
   const isGone = dialog?.type === 'form' && !!dialog.id && !items[dialog.id];
   useEffect(() => {
@@ -34,12 +39,7 @@ export function AppDialog() {
       {d.type === 'restore' && <RestoreForm />}
       {d.type === 'topic' && <TopicForm key={d.topic} track={d.track} topic={d.topic} />}
       {d.type === 'form' && (
-        <ItemForm
-          key={`${d.kind}${d.id ?? ''}`}
-          kind={d.kind as FormKind}
-          id={d.id}
-          preset={d.preset}
-        />
+        <ItemForm key={opening} kind={d.kind as FormKind} id={d.id} preset={d.preset} />
       )}
     </Dialog>
   );

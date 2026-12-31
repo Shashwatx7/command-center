@@ -42,6 +42,16 @@
     gap: 8px;
     justify-content: flex-end;
   }
+  .block-length {
+    grid-column: 1/-1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .block-length span {
+    flex: 1 0 100%;
+  }
   .foot .del {
     margin-inline-end: auto;
   }

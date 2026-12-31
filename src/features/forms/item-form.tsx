@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { SettingsActions } from '@/features/settings/settings-actions';
+import { BlockButtons } from '@/features/timetable/block-buttons';
 import { get, pagesOf, sectionsOf, settingsOf } from '@/lib/items';
 import { goTo } from '@/lib/router';
 import { reorder } from '@/store/actions';
@@ -34,14 +35,18 @@ export function ItemForm(target: FormTarget) {
   const [values, setValues] = useState(() => startValues(target));
   const fields = FORMS[kind].fields(values, items).filter((x) => !(id && x.onlyNew));
 
+  const save = (form: HTMLFormElement): boolean => {
+    const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v).trim()]));
+    const problem = findProblem(kind, data);
+    if (problem) toast(problem);
+    if (problem || !saveForm(target, data)) return false;
+    closeDialog();
+    return true;
+  };
+
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = Object.fromEntries(
-      [...new FormData(e.currentTarget)].map(([k, v]) => [k, String(v).trim()]),
-    );
-    const problem = findProblem(kind, data);
-    if (problem) return toast(problem);
-    if (saveForm(target, data)) closeDialog();
+    save(e.currentTarget);
   };
 
   const remove = () => {
@@ -70,6 +75,7 @@ export function ItemForm(target: FormTarget) {
           wide={x.name === 'title'}
         />
       ))}
+      {id && kind === 'slot' && <BlockButtons id={id} onSave={save} />}
       <div className="foot">
         {id && kind !== 'settings' && (
           <Button variant="danger" onClick={remove}>
