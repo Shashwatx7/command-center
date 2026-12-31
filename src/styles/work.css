@@ -13,7 +13,7 @@
     transition: border-color 0.2s;
   }
   .lane.over {
-    border-color: var(--gold);
+    border-color: var(--glow);
   }
   .lane h3 {
     display: flex;

@@ -22,7 +22,7 @@
   }
   .tt-grid > h3.on {
     color: var(--bg);
-    background: var(--gold);
+    background: var(--blue);
   }
   .tt-corner {
     padding: 10px 12px;
@@ -99,9 +99,9 @@
     padding: 5px 8px;
     text-align: start;
     overflow: hidden;
-    background: var(--foam);
+    background: var(--dim);
     color: var(--bg);
-    border-color: var(--foam);
+    border-color: var(--dim);
     line-height: 1.25;
     font-size: 14px;
     display: flex;
@@ -110,9 +110,9 @@
     border-radius: 6px;
   }
   .cls:hover {
-    background-color: #a9e6d4;
+    background-color: #cfd0d8;
     z-index: 2;
-    box-shadow: 0 0 24px #8ed8c340;
+    box-shadow: 0 0 24px #b3b4bd40;
   }
   .cls b {
     font-weight: 600;
@@ -127,23 +127,23 @@
   }
   .cls.lab,
   .key .lab {
-    background: var(--coral);
-    color: var(--bg);
-    border-color: var(--coral);
+    background: var(--blue);
+    color: var(--ink);
+    border-color: var(--blue);
   }
   .cls.tut,
   .key .tut {
-    background: repeating-linear-gradient(135deg, #17353b 0 6px, #20454c 6px 12px);
+    background: repeating-linear-gradient(135deg, var(--navy) 0 6px, #0b1263 6px 12px);
     color: var(--ink);
-    border-color: var(--gold);
+    border-color: var(--glow);
   }
   .nowline {
     position: absolute;
     left: 0;
     right: 0;
     height: 2px;
-    background: var(--gold);
-    box-shadow: 0 0 12px var(--gold);
+    background: var(--glow);
+    box-shadow: 0 0 12px var(--glow);
     pointer-events: none;
     z-index: 3;
   }
@@ -155,7 +155,7 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--gold);
+    background: var(--blue);
     animation: halo 2.6s infinite;
   }
   .key {
@@ -175,8 +175,8 @@
     width: 16px;
     height: 16px;
     border-radius: 4px;
-    background: var(--foam);
-    border: 1px solid var(--foam);
+    background: var(--dim);
+    border: 1px solid var(--dim);
   }
   .sem {
     display: grid;
@@ -211,14 +211,18 @@
     scale: 1.25;
   }
   i.on {
-    background: var(--foam) !important;
+    background: var(--dim) !important;
   }
   i.past {
-    background: #2f5f64 !important;
+    background: var(--line) !important;
   }
   i.ex {
-    background: repeating-linear-gradient(135deg, #b04f3a 0 4px, #6d3329 4px 8px) !important;
-    border: 1px solid var(--coral);
+    background: repeating-linear-gradient(
+      135deg,
+      var(--blue) 0 4px,
+      var(--navy) 4px 8px
+    ) !important;
+    border: 1px solid var(--glow);
   }
   i.on {
     color: var(--bg) !important;
@@ -231,13 +235,13 @@
     border: 1px dashed var(--mid) !important;
   }
   .sem i.none {
-    background: #11292e;
+    background: #1a1c22;
   }
   i.sw {
-    box-shadow: inset 0 0 0 3px var(--gold);
+    box-shadow: inset 0 0 0 3px var(--glow);
   }
   .sem i.now {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--glow);
     outline-offset: 2px;
     animation: halo 2.6s infinite;
   }

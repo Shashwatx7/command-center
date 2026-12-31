@@ -13,7 +13,7 @@ import { openEdit, openForm } from '@/store/ui';
 import { groupSlots, nextClass, periodsFor, weekdayOn, type Period } from './semester';
 import { SemesterMap } from './semester-map';
 
-/** Lectures are seafoam, labs coral and tutorials striped. */
+/** Lectures are silver, labs blue and tutorials navy stripes. */
 const slotTone = (s: Slot) => ({ Lab: 'lab', Tutorial: 'tut' })[s.what ?? ''];
 
 export function TimetablePage() {

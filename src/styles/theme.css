@@ -1,20 +1,19 @@
 /* Design tokens. Tailwind turns these into classes such as bg-panel, text-dim and font-mono. */
 @theme {
-  /* petrol, from the page to the lines on it */
-  --color-bg: #0a1c20;
-  --color-panel: #0f262b;
-  --color-soft: #163339;
-  --color-line: #234950;
-  --color-mid: #56838a;
-  /* warm bone text */
-  --color-dim: #a6c0bd;
-  --color-ink: #f6ecd9;
-  /* marigold: buttons, today and whatever is chosen */
-  --color-gold: #ffb52e;
-  /* coral: labs, exams and anything late or urgent */
-  --color-coral: #ff7f5c;
-  /* seafoam: lectures and ordinary events */
-  --color-foam: #8ed8c3;
+  /* Shashwat's palette: 141619, 2c2e3a, 050a44, 0a21c0 and b3b4bd. The rest are shades between. */
+  --color-bg: #141619;
+  --color-panel: #1c1e25;
+  --color-soft: #2c2e3a;
+  --color-line: #3a3d4c;
+  --color-mid: #6d7084;
+  --color-dim: #b3b4bd;
+  --color-ink: #f2f2f6;
+  /* solid blue: buttons, labs, today and whatever is chosen; the text on it is ink */
+  --color-blue: #0a21c0;
+  /* the same blue, light enough for thin lines on dark */
+  --color-glow: #7f8fff;
+  /* tutorials, exams and events */
+  --color-navy: #050a44;
   --font-sans: 'Geist Variable', system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, Consolas, monospace;
   --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -30,9 +29,9 @@
     --mid: var(--color-mid);
     --dim: var(--color-dim);
     --ink: var(--color-ink);
-    --gold: var(--color-gold);
-    --coral: var(--color-coral);
-    --foam: var(--color-foam);
+    --blue: var(--color-blue);
+    --glow: var(--color-glow);
+    --navy: var(--color-navy);
     --mono: var(--font-mono);
     --ease: var(--ease-snap);
   }

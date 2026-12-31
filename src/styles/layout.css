@@ -57,7 +57,7 @@
     scale: 1.15;
   }
   .nav a[aria-current] {
-    color: var(--bg);
+    color: var(--ink);
     font-weight: 500;
   }
   .nav svg {
@@ -105,15 +105,15 @@
     position: absolute;
     left: 0;
     top: 0;
-    background: var(--gold);
+    background: var(--blue);
     border-radius: 8px;
-    box-shadow: 0 0 28px #ffb52e40;
+    box-shadow: 0 0 28px #0a21c0a0;
   }
 
   .topbar {
     padding: 12px clamp(16px, 3vw, 32px);
     border-bottom: 1px solid var(--line);
-    background: #0a1c20e6;
+    background: #141619e6;
     backdrop-filter: blur(12px);
     position: sticky;
     top: 0;
@@ -209,9 +209,9 @@
     color: var(--dim);
   }
   .late {
-    color: var(--coral);
+    color: var(--ink);
     font-weight: 600;
-    text-decoration: underline wavy var(--dim) 1px;
+    text-decoration: underline wavy var(--glow) 1px;
     text-underline-offset: 4px;
   }
   .empty {
@@ -261,7 +261,7 @@
     stroke-width: 5;
   }
   .dtop .dock-ring {
-    stroke: var(--gold);
+    stroke: var(--glow);
   }
   .clear .dtop svg {
     animation: pop 0.6s var(--ease);

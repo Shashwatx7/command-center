@@ -39,7 +39,7 @@
     background: var(--bg);
   }
   .day.sel {
-    box-shadow: inset 0 0 0 2px var(--gold);
+    box-shadow: inset 0 0 0 2px var(--glow);
   }
   .day .n {
     font: 500 14px/28px var(--mono);
@@ -49,14 +49,14 @@
     border-radius: 50%;
   }
   .day.now .n {
-    background: var(--gold);
-    color: var(--bg);
+    background: var(--blue);
+    color: var(--ink);
     animation: halo 2.6s infinite;
   }
   .day .e {
     font-size: 13px;
     line-height: 1.3;
-    background: var(--line);
+    background: var(--navy);
     color: var(--ink);
     border-radius: 4px;
     padding: 2px 5px;
@@ -65,7 +65,7 @@
     text-overflow: ellipsis;
   }
   .day .e.x {
-    background: var(--coral);
+    background: var(--dim);
     color: var(--bg);
     font-weight: 500;
   }
