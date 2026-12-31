@@ -11,7 +11,7 @@ export function burst(from: Element, count = 10) {
       top: `${b.top + b.height / 2}px`,
       width: `${size}px`,
       height: `${size}px`,
-      background: '#fff',
+      background: ['#ffb52e', '#ff7f5c', '#8ed8c3'][i % 3],
       pointerEvents: 'none',
       zIndex: '50',
     });

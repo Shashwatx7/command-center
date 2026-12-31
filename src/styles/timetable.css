@@ -21,8 +21,8 @@
     color: var(--dim);
   }
   .tt-grid > h3.on {
-    color: #000;
-    background: #fff;
+    color: var(--bg);
+    background: var(--gold);
   }
   .tt-corner {
     padding: 10px 12px;
@@ -81,7 +81,7 @@
   .hr:hover,
   .hr:focus-visible {
     background: var(--line);
-    color: #fff;
+    color: var(--ink);
   }
   .hr::before {
     content: 'Add class';
@@ -99,9 +99,9 @@
     padding: 5px 8px;
     text-align: start;
     overflow: hidden;
-    background: #f4f4f5;
-    color: #0a0a0b;
-    border-color: #f4f4f5;
+    background: var(--foam);
+    color: var(--bg);
+    border-color: var(--foam);
     line-height: 1.25;
     font-size: 14px;
     display: flex;
@@ -110,9 +110,9 @@
     border-radius: 6px;
   }
   .cls:hover {
-    background: #fff;
+    background-color: #a9e6d4;
     z-index: 2;
-    box-shadow: 0 0 24px #ffffff40;
+    box-shadow: 0 0 24px #8ed8c340;
   }
   .cls b {
     font-weight: 600;
@@ -123,27 +123,27 @@
     overflow-wrap: anywhere;
   }
   .cls .who {
-    opacity: 0.75;
+    opacity: 0.88;
   }
   .cls.lab,
   .key .lab {
-    background: #5a5a62;
-    color: #fff;
-    border-color: #5a5a62;
+    background: var(--coral);
+    color: var(--bg);
+    border-color: var(--coral);
   }
   .cls.tut,
   .key .tut {
-    background: repeating-linear-gradient(135deg, #1f1f23 0 6px, #2b2b30 6px 12px);
-    color: #fff;
-    border-color: #8a8a92;
+    background: repeating-linear-gradient(135deg, #17353b 0 6px, #20454c 6px 12px);
+    color: var(--ink);
+    border-color: var(--gold);
   }
   .nowline {
     position: absolute;
     left: 0;
     right: 0;
     height: 2px;
-    background: #fff;
-    box-shadow: 0 0 12px #fff;
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
     pointer-events: none;
     z-index: 3;
   }
@@ -155,7 +155,7 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #fff;
+    background: var(--gold);
     animation: halo 2.6s infinite;
   }
   .key {
@@ -175,8 +175,8 @@
     width: 16px;
     height: 16px;
     border-radius: 4px;
-    background: #f4f4f5;
-    border: 1px solid #8a8a92;
+    background: var(--foam);
+    border: 1px solid var(--foam);
   }
   .sem {
     display: grid;
@@ -211,33 +211,33 @@
     scale: 1.25;
   }
   i.on {
-    background: #f4f4f5 !important;
+    background: var(--foam) !important;
   }
   i.past {
-    background: #4a4a52 !important;
+    background: #2f5f64 !important;
   }
   i.ex {
-    background: repeating-linear-gradient(135deg, #5c5c66 0 4px, #34343a 4px 8px) !important;
-    border: 1px solid #fff;
+    background: repeating-linear-gradient(135deg, #b04f3a 0 4px, #6d3329 4px 8px) !important;
+    border: 1px solid var(--coral);
   }
   i.on {
-    color: #0a0a0b !important;
+    color: var(--bg) !important;
   }
   .sem :is(i.past, i.ex) {
-    color: #fff;
+    color: var(--ink);
   }
   i.off {
     background: none !important;
-    border: 1px dashed #8a8a92 !important;
+    border: 1px dashed var(--mid) !important;
   }
   .sem i.none {
-    background: #17171a;
+    background: #11292e;
   }
   i.sw {
-    box-shadow: inset 0 0 0 3px #77777f;
+    box-shadow: inset 0 0 0 3px var(--gold);
   }
   .sem i.now {
-    outline: 2px solid #fff;
+    outline: 2px solid var(--gold);
     outline-offset: 2px;
     animation: halo 2.6s infinite;
   }

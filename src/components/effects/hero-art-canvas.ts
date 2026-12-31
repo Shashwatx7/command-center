@@ -12,6 +12,9 @@ interface Point {
 }
 
 const PUSH_RADIUS = 80;
+const BONE = '#f6ecd9';
+const GOLD = '#ffb52e';
+const FOAM = '#8ed8c3';
 
 /** Draws the building on a hidden canvas, for its pixels to become points. */
 function paintBuilding(g: CanvasRenderingContext2D) {
@@ -114,7 +117,6 @@ export function startHeroArt(canvas: HTMLCanvasElement): () => void {
 
   const draw = (t: number, still = false) => {
     ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = '#fff';
     const beam = ((t / 9) % (width * 1.7)) - width * 0.1;
     for (const p of points) {
       const progress = still ? 1 : Math.min(1, Math.max(0, (t - began) / 1500 - p.wait));
@@ -131,6 +133,7 @@ export function startHeroArt(canvas: HTMLCanvasElement): () => void {
       const x = p.startX + (p.x - p.startX) * ease + p.pushX;
       const y = p.startY + (p.y - p.startY) * ease + p.pushY;
       const lit = still ? 0 : Math.max(0, 1 - Math.abs(p.x + p.y * 0.4 - beam) / 70);
+      ctx.fillStyle = lit > 0.08 ? GOLD : BONE;
       ctx.globalAlpha = Math.min(1, ease * (p.light * 0.72 + lit * 0.6));
       ctx.fillRect(x, y, 2 + lit * 0.8, 2 + lit * 0.8);
 
@@ -139,6 +142,7 @@ export function startHeroArt(canvas: HTMLCanvasElement): () => void {
       const ry = ground + 5 + depth;
       if (ry >= height) continue;
       const ripple = still ? 0 : Math.sin(ry * 0.22 + t / 520) * (1 + depth * 0.06);
+      ctx.fillStyle = FOAM;
       ctx.globalAlpha = ease * p.light * 0.3 * (1 - depth / 100);
       ctx.fillRect(x + ripple, ry, 3, 1.2);
     }

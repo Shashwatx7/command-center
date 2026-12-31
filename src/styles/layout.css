@@ -51,13 +51,13 @@
     transition: color 0.25s;
   }
   .nav a:hover {
-    color: #fff;
+    color: var(--ink);
   }
   .nav a:hover svg {
     scale: 1.15;
   }
   .nav a[aria-current] {
-    color: #0a0a0b;
+    color: var(--bg);
     font-weight: 500;
   }
   .nav svg {
@@ -88,7 +88,7 @@
       background 0.2s;
   }
   .me:hover {
-    color: #fff;
+    color: var(--ink);
     background: var(--soft);
   }
   .me svg {
@@ -105,15 +105,15 @@
     position: absolute;
     left: 0;
     top: 0;
-    background: #fff;
+    background: var(--gold);
     border-radius: 8px;
-    box-shadow: 0 0 28px #ffffff30;
+    box-shadow: 0 0 28px #ffb52e40;
   }
 
   .topbar {
     padding: 12px clamp(16px, 3vw, 32px);
     border-bottom: 1px solid var(--line);
-    background: #0a0a0be6;
+    background: #0a1c20e6;
     backdrop-filter: blur(12px);
     position: sticky;
     top: 0;
@@ -209,7 +209,7 @@
     color: var(--dim);
   }
   .late {
-    color: #fff;
+    color: var(--coral);
     font-weight: 600;
     text-decoration: underline wavy var(--dim) 1px;
     text-underline-offset: 4px;
@@ -261,7 +261,7 @@
     stroke-width: 5;
   }
   .dtop .dock-ring {
-    stroke: #fff;
+    stroke: var(--gold);
   }
   .clear .dtop svg {
     animation: pop 0.6s var(--ease);

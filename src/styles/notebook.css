@@ -24,7 +24,7 @@
     flex: none;
   }
   .over {
-    outline: 2px dashed var(--ink);
+    outline: 2px dashed var(--gold);
     outline-offset: -2px;
     border-radius: 8px;
   }
@@ -44,7 +44,7 @@
   }
   .nb-pages a[aria-current] {
     background: var(--soft);
-    border-color: var(--ink);
+    border-color: var(--gold);
   }
   .nb-pages small {
     display: block;
@@ -147,7 +147,7 @@
     background: var(--line);
   }
   .nst:focus-within {
-    outline: 2px solid var(--ink);
+    outline: 2px solid var(--gold);
   }
   .nst select {
     position: absolute;
@@ -173,7 +173,7 @@
     background: var(--line);
   }
   .ntool button[aria-pressed='true'] {
-    background: var(--ink);
+    background: var(--gold);
     color: var(--bg);
   }
   .ntool svg {
@@ -186,8 +186,8 @@
     stroke-linejoin: round;
   }
   .ntool .hl {
-    background: #d4d4d8;
-    color: #0a0a0b;
+    background: #ffd58a;
+    color: var(--bg);
     padding: 0 5px;
     border-radius: 3px;
   }
@@ -277,8 +277,8 @@
     cursor: text;
   }
   .nb-editor mark {
-    background: #d4d4d8;
-    color: #0a0a0b;
+    background: #ffd58a;
+    color: var(--bg);
     border-radius: 3px;
     padding: 0 2px;
   }
@@ -320,10 +320,10 @@
     text-decoration: line-through;
   }
   .nb-editor .chk > li[data-done]::before {
-    background: var(--ink)
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0b' stroke-width='3.500'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")
+    background: var(--gold)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a1c20' stroke-width='3.500'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")
       center/15px no-repeat;
-    border-color: var(--ink);
+    border-color: var(--gold);
   }
   .paper-lines .nb-editor {
     background: repeating-linear-gradient(#0000 0 31px, var(--line) 31px 32px);

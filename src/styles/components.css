@@ -69,8 +69,8 @@
     animation: strike 0.5s var(--ease);
   }
   .hi {
-    color: #0a0a0b;
-    background: #fff;
+    color: var(--bg);
+    background: var(--coral);
     border-radius: 4px;
     padding: 0 6px;
     font-weight: 600;
@@ -85,11 +85,11 @@
     display: block;
     height: 100%;
     border-radius: 4px;
-    background: linear-gradient(90deg, #77777f, #fff);
+    background: linear-gradient(90deg, var(--coral), var(--gold));
     transform-origin: 0 50%;
   }
   .meter.bad i {
-    background: repeating-linear-gradient(115deg, #fff 0 5px, #5c5c64 5px 10px);
+    background: repeating-linear-gradient(115deg, var(--coral) 0 5px, #8a3f32 5px 10px);
     background-size: 200% 100%;
   }
   .proj,
@@ -102,7 +102,7 @@
     border: 1px solid var(--line);
     background-image: radial-gradient(
       280px circle at var(--x, -400px) var(--y, -400px),
-      #ffffff1f,
+      #ffb52e1f,
       #0000
     );
   }
@@ -203,9 +203,9 @@
   }
   .dots [aria-pressed='true'],
   .chips [aria-pressed='true'] {
-    background: #fff;
-    color: #000;
-    border-color: #fff;
+    background: var(--gold);
+    color: var(--bg);
+    border-color: var(--gold);
   }
   .chips {
     display: flex;
@@ -244,8 +244,8 @@
     position: absolute;
     left: 0;
     top: 0;
-    background: #fff;
-    box-shadow: 0 0 14px #ffffff80;
+    background: var(--gold);
+    box-shadow: 0 0 14px #ffb52e80;
   }
   .tabs {
     display: flex;
@@ -269,10 +269,10 @@
     transition: color 0.2s;
   }
   .tabs a:hover {
-    color: #fff;
+    color: var(--ink);
   }
   .tabs a[aria-current] {
-    color: #fff;
+    color: var(--ink);
   }
   .tabs span {
     font: 500 13px var(--mono);
@@ -297,7 +297,7 @@
   }
   .steps li.has {
     background: var(--line);
-    color: #fff;
+    color: var(--ink);
   }
   .steps b {
     display: block;

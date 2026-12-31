@@ -89,15 +89,16 @@
     transform: scale(0.96);
   }
   button.main {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #0a0a0b;
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--bg);
     font-weight: 600;
     position: relative;
     overflow: hidden;
   }
   button.main:hover {
-    background: #fff;
+    background: #ffc65c;
+    border-color: #ffc65c;
   }
   button.main::after {
     content: '';
@@ -135,11 +136,11 @@
   input:focus,
   select:focus,
   textarea:focus {
-    border-color: var(--dim);
-    box-shadow: 0 0 0 4px #ffffff12;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px #ffb52e26;
   }
   ::placeholder {
-    color: #8d8d95;
+    color: #8aa8a6;
     opacity: 1;
   }
   textarea {
@@ -147,15 +148,15 @@
     resize: vertical;
   }
   :focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid var(--gold);
     outline-offset: 2px;
   }
   main:focus {
     outline: 0;
   }
   ::selection {
-    background: #fff;
-    color: #000;
+    background: var(--gold);
+    color: var(--bg);
   }
   input[type='checkbox'] {
     appearance: none;
@@ -175,12 +176,12 @@
       scale 0.3s var(--ease);
   }
   input[type='checkbox']:hover {
-    border-color: #fff;
+    border-color: var(--gold);
   }
   input[type='checkbox']:checked {
-    background-color: #fff;
-    border-color: #fff;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='2.2'%3E%3Cpath d='M2 7.5l3.5 3.5L12 3.5'/%3E%3C/svg%3E");
+    background-color: var(--gold);
+    border-color: var(--gold);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%230a1c20' stroke-width='2.2'%3E%3Cpath d='M2 7.5l3.5 3.5L12 3.5'/%3E%3C/svg%3E");
   }
   .just input[type='checkbox'] {
     animation: pop 0.45s var(--ease);
