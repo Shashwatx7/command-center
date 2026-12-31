@@ -99,13 +99,20 @@
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0 18px;
     grid-auto-flow: dense;
-    align-content: start;
+    /* title, date, then the text takes all the room that is left */
+    grid-template-rows: auto auto 1fr;
   }
   .paper > * {
     grid-column: 1/-1;
   }
   .paper > .nb-body {
     grid-column: 1;
+    display: grid;
+    cursor: text;
+  }
+  /* keeps the caret clear of the bar at the top and the edge at the bottom */
+  html:has(.nb-editor) {
+    scroll-padding-block: 90px;
   }
   .paper > .ntool {
     grid-column: 2;
@@ -308,7 +315,7 @@
     border-radius: 5px;
     cursor: pointer;
   }
-  .nb-editor .chk > li[data-done] {
+  .nb-editor .chk > li[data-done] > p {
     color: var(--dim);
     text-decoration: line-through;
   }

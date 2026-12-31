@@ -8,7 +8,7 @@ import { openEdit } from '@/store/ui';
 import { LinkDialog } from './link-dialog';
 import { ContextBar, Toolbar } from './toolbar';
 import { useEditorValue } from './use-editor-value';
-import { usePageEditor, type SaveState } from './use-page-editor';
+import { focusNearest, usePageEditor, type SaveState } from './use-page-editor';
 
 const NOTES: Record<SaveState, string> = {
   saved: 'Saved',
@@ -34,6 +34,13 @@ export function PagePaper({ page, toolsHidden, onToggleTools }: PagePaperProps) 
         paper === 'grid' && 'paper-grid',
         toolsHidden && 'bare',
       )}
+      onMouseDown={(e) => {
+        // only the blank paper itself, not the title, the buttons or the text
+        const isBlank = e.target === e.currentTarget || (e.target as Element).matches('.nb-body');
+        if (!editor || e.button !== 0 || !isBlank) return;
+        e.preventDefault();
+        focusNearest(editor, e.clientX, e.clientY);
+      }}
     >
       <a className="nback" href={`#section-${page.section}`}>
         All pages

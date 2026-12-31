@@ -9,6 +9,8 @@ import { pageExtensions } from './editor-extensions';
 const SAVE_AFTER_MS = 500;
 const MAX_LENGTH = 200_000;
 const CHECK_BOX_PX = 32;
+/** Room kept around the caret, so the bar at the top never covers it. */
+const CARET_ROOM = { top: 90, bottom: 90, left: 0, right: 0 };
 
 export type SaveState = 'saved' | 'saving' | 'full';
 
@@ -27,6 +29,15 @@ function toggleCheckAt(editor: Editor, e: MouseEvent): boolean {
     return true;
   }
   return false;
+}
+
+/** Puts the caret in the text nearest to a click on the blank paper around it. */
+export function focusNearest(editor: Editor, x: number, y: number) {
+  const box = editor.view.dom.getBoundingClientRect();
+  const left = Math.min(Math.max(x, box.left + 1), box.right - 1);
+  const at =
+    y < box.bottom ? editor.view.posAtCoords({ left, top: Math.max(y, box.top + 1) }) : null;
+  editor.commands.focus(at?.pos ?? 'end');
 }
 
 /** The editor for one page: loads it, saves it shortly after typing stops, and picks up changes made elsewhere. */
@@ -65,6 +76,8 @@ export function usePageEditor(page: WithId<Page>) {
     extensions: pageExtensions,
     content: toEditorHtml(page.html || ''),
     editorProps: {
+      scrollThreshold: CARET_ROOM,
+      scrollMargin: CARET_ROOM,
       attributes: {
         class: 'nb-editor',
         role: 'textbox',

@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '@/app';
@@ -53,6 +53,21 @@ describe('the app', () => {
       expect(screen.queryByText('This page could not be shown')).not.toBeInTheDocument();
     },
   );
+
+  it('puts the caret in the page text when the blank paper around it is pressed', async () => {
+    open({
+      z1: { kind: 'section', title: 'Notes', order: 0 },
+      n1: { kind: 'page', title: 'Lecture', html: '<p>Hi</p>', section: 'z1' },
+    });
+    render(<App />, { wrapper: StrictMode });
+    go('page-n1');
+    const text = await screen.findByRole('textbox', { name: 'Page text' });
+    for (const blank of ['.nb-body', '.nb-paper']) {
+      act(() => screen.getByRole('textbox', { name: 'Page title' }).focus());
+      fireEvent.mouseDown(document.querySelector(blank)!, { clientY: 500 });
+      await waitFor(() => expect(text).toHaveFocus());
+    }
+  });
 
   it('adds a to-do from the box at the top and ticks it off', async () => {
     open({ c1: course() });
